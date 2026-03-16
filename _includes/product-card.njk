@@ -1,0 +1,33 @@
+<div class="product-card" data-brand="{{ product.brand }}" data-price="{{ product.price }}" data-ram="{{ product.ram }}" data-cpu="{{ product.cpu }}">
+  <div class="product-image">
+    <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">
+  </div>
+  <div class="product-info">
+    <h3 class="product-name">{{ product.name }}</h3>
+    <div class="product-specs">
+      <p><strong>CPU:</strong> {{ product.cpu }}</p>
+      <p><strong>RAM:</strong> {{ product.ram }}</p>
+      <p><strong>Storage:</strong> {{ product.storage }}</p>
+    </div>
+    <div class="product-price">
+      <span class="current-price">${{ product.price }}</span>
+      {% if product.originalPrice and product.originalPrice > product.price %}
+        <span class="original-price">${{ product.originalPrice }}</span>
+        <span class="discount-badge">{{ ((product.originalPrice - product.price) / product.originalPrice * 100) | round }}% OFF</span>
+      {% endif %}
+    </div>
+    <div class="product-rating">
+      ★ {{ product.rating }}/5
+    </div>
+    <div class="product-actions">
+      <a href="{{ product.affiliateUrl }}" class="btn-buy" target="_blank" rel="nofollow sponsored">
+        Buy Now
+      </a>
+      {% if product.inStock %}
+        <span class="in-stock">✓ In Stock</span>
+      {% else %}
+        <span class="out-of-stock">✗ Out of Stock</span>
+      {% endif %}
+    </div>
+  </div>
+</div>

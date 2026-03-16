@@ -1,0 +1,17 @@
+{
+  "name": "minipcprices",
+  "version": "1.0.0",
+  "description": "Mini PC Price Comparison Site",
+  "main": "index.js",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "watch": "eleventy --watch"
+  },
+  "keywords": ["mini-pc", "price", "comparison"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  }
+}

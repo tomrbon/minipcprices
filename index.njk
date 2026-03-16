@@ -1,0 +1,90 @@
+---
+layout: base.njk
+title: Mini PC Price Tracker - Compare Mini PC Prices & Deals
+---
+
+<div class="homepage-hero">
+  <h2>Find the Best Mini PC Deals</h2>
+  <p>Compare prices from Amazon, Newegg, B&H and more. Updated daily.</p>
+</div>
+
+<div class="filters-section">
+  <div class="container">
+    <h3>Filter Products</h3>
+    <div class="filters">
+      <div class="filter-group">
+        <label for="brand-filter">Brand</label>
+        <select id="brand-filter">
+          <option value="">All Brands</option>
+          <option value="Beelink">Beelink</option>
+          <option value="Minisforum">Minisforum</option>
+          <option value="Intel">Intel</option>
+          <option value="Apple">Apple</option>
+          <option value="HP">HP</option>
+          <option value="Dell">Dell</option>
+          <option value="Lenovo">Lenovo</option>
+          <option value="Zotac">Zotac</option>
+          <option value="ASUS">ASUS</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="price-filter">Max Price</label>
+        <select id="price-filter">
+          <option value="">Any Price</option>
+          <option value="300">Under $300</option>
+          <option value="400">Under $400</option>
+          <option value="500">Under $500</option>
+          <option value="600">Under $600</option>
+          <option value="800">Under $800</option>
+          <option value="1000">Under $1000</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="ram-filter">RAM</label>
+        <select id="ram-filter">
+          <option value="">Any RAM</option>
+          <option value="16">16GB</option>
+          <option value="32">32GB</option>
+          <option value="64">64GB+</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="cpu-filter">CPU Type</label>
+        <select id="cpu-filter">
+          <option value="">Any CPU</option>
+          <option value="AMD">AMD</option>
+          <option value="Intel">Intel</option>
+          <option value="Apple">Apple</option>
+        </select>
+      </div>
+    </div>
+    <button id="clear-filters" class="btn-secondary">Clear Filters</button>
+  </div>
+</div>
+
+<div class="products-grid">
+  <div class="container">
+    <h3>Featured Mini PCs</h3>
+    <div class="grid">
+      {% for product in products | slice(0, 8) %}
+        {% include "product-card.njk" %}
+      {% endfor %}
+    </div>
+    <div class="view-all">
+      <a href="/products/" class="btn-primary">View All {{ products | length }} Products</a>
+    </div>
+  </div>
+</div>
+
+<div class="deals-section">
+  <div class="container">
+    <h3>Today's Best Deals</h3>
+    <div class="grid">
+      {% for product in products | slice(0, 4) %}
+        {% if product.originalPrice and product.originalPrice > product.price %}
+          {% include "product-card.njk" %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
